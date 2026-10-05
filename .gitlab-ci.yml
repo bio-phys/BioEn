@@ -126,8 +126,6 @@ build_wheels_manylinux_2_28_x86_64:
 
 
 test_mac_arm64_homebrew:
-    only:
-        - disable
     tags:
         - mac_arm64
     rules:
