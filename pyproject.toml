@@ -1,0 +1,10 @@
+[build-system]
+# Building against NumPy >= 2 yields extension modules that are
+# binary compatible with both NumPy 1.x and NumPy 2.x at runtime.
+requires = [
+    "setuptools>=64",
+    "wheel",
+    "Cython>=3.0",
+    "numpy>=2.0",
+]
+build-backend = "setuptools.build_meta"

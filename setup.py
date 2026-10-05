@@ -5,17 +5,19 @@ import numpy
 import platform
 import subprocess as sub
 from setuptools import setup, Command, Extension
-from Cython.Distutils import build_ext
+from Cython.Build import cythonize
 
 
 def get_version():
     """Get the version number from version.py in the source tree."""
+    # load version.py directly via its path, as the source directory is not
+    # necessarily on sys.path (e.g. in isolated PEP 517 builds)
     try:
-        pkg_dir = os.path.abspath("bioen")
-        sys.path.insert(0, pkg_dir)
-        from bioen.version import get_version_string
-        sys.path.pop(0)
-        ver = get_version_string()
+        ver_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bioen", "version.py")
+        ver_ns = {}
+        with open(ver_file) as fp:
+            exec(fp.read(), ver_ns)
+        ver = ver_ns["get_version_string"]()
     except:
         ver = "n/a"
     return ver
@@ -102,7 +104,7 @@ except:
 
 # influence setting the rpath
 try:
-    BIOEN_RPATH = bool(os.environ["BIOEN_RPATH"])
+    BIOEN_RPATH = bool(int(os.environ["BIOEN_RPATH"]))
 except:
     BIOEN_RPATH = True
 
@@ -121,7 +123,6 @@ INCLUDE_DIRS.append(numpy.get_include())
 
 # build-up compile flags, handling less and more aggressive options
 CFLAGS = []
-# CFLAGS.append("-DNPY_NO_DEPRECATED_API=NPY_1_7_API_VERSION")
 if BIOEN_CFLAGS:
     CFLAGS = BIOEN_CFLAGS
 else:
@@ -240,6 +241,7 @@ ext.append(
     Extension("bioen.optimize.ext.c_bioen",
               SRC,
               include_dirs=INCLUDE_DIRS,
+              define_macros=[("NPY_NO_DEPRECATED_API", "NPY_1_7_API_VERSION")],
               extra_compile_args=CFLAGS,
               extra_link_args=LDFLAGS
               )
@@ -289,10 +291,11 @@ setup(
               "bioen.optimize",
               "bioen.optimize.ext"],
     package_data={'bioen': ['bioen/optimize/config/bioen_optimize.yaml']},
-    cmdclass={'clean': CleanCommand, 'build_ext': build_ext},
-    ext_modules=ext,
+    cmdclass={'clean': CleanCommand},
+    ext_modules=cythonize(ext, compiler_directives={'language_level': 3}),
     include_package_data=True,
     install_requires=reqs,
+    python_requires='>=3.9',
     entry_points={'console_scripts':
                   ['bioen = bioen.analyze.run_bioen:main']},
     zip_safe=False,

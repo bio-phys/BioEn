@@ -88,7 +88,7 @@ def visualize_deer_traces_all_thetas(bioen_data, label, theta_series):
 
     a = np.linspace(0.1, 0.7, num=len(theta_series))
     for i, theta in enumerate(theta_series):
-        sim = bioen_data[theta]['sim_wopt']['deer'][label]
+        sim = np.asarray(bioen_data[theta]['sim_wopt']['deer'][label]).ravel()
         ax.plot(exp[:, 0], sim, color='red', alpha=a[i], linewidth=3.0,
                 label=r"BioEn ($\theta={}$)".format(theta), zorder=3)
 
@@ -109,7 +109,7 @@ def plot_scattering(self, theta_series):
 
     a = np.linspace(0.1, 0.7, num=len(theta_series))
     for i, theta in enumerate(theta_series):
-        sim = self.bioen_data[theta]['sim_wopt']['scattering']
+        sim = np.asarray(self.bioen_data[theta]['sim_wopt']['scattering']).ravel()
         ax.plot(exp[:, 0], sim, color='red', alpha=a[i], linewidth=3.0,
                 label=r"BioEn ($\theta={}$)".format(theta), zorder=3)
 
@@ -181,7 +181,7 @@ def plot_cd(self, theta_series):
 
     a = np.linspace(0.1, 0.7, num=len(theta_series))
     for i, theta in enumerate(theta_series):
-        sim = self.bioen_data[theta]['sim_wopt']['cd']
+        sim = np.asarray(self.bioen_data[theta]['sim_wopt']['cd']).ravel()
         ax.plot(exp[:, 0], sim, color='red', alpha=a[i], linewidth=3.0,
                 label=r"BioEn ($\theta={}$)".format(theta), zorder=3)
 

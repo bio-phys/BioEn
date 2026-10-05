@@ -139,7 +139,7 @@ def start_reweighting(options, obs):
 
     if options.output_weights_fn is not None:
         w_out = open(options.output_weights_fn, 'w')
-        w_out.writelines("%f\n" % w for w in wopt)
+        w_out.writelines("%f\n" % w for w in np.asarray(wopt).ravel())
         w_out.close()
 
     if options.output_models_weights_fn is not None:

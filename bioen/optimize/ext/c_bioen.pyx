@@ -6,6 +6,8 @@ import time
 import numpy as np
 cimport numpy as np
 
+np.import_array()
+
 
 cdef extern from "c_bioen_error.h":
     char* bioen_gsl_error(int)

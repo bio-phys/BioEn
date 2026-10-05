@@ -1,5 +1,20 @@
 from __future__ import print_function
 import numpy as np
+import scipy
+
+
+def fmin_l_bfgs_b_disp_kwargs(verbose):
+    """
+    Return the keyword arguments to control the verbosity of
+    scipy.optimize.fmin_l_bfgs_b().  The 'disp' argument was deprecated
+    in SciPy 1.15 and removed in SciPy 1.18, so it is only passed to
+    older SciPy versions.
+    """
+    scipy_ver = tuple(int(x) for x in scipy.__version__.split(".")[:2])
+    if scipy_ver < (1, 15):
+        return {"disp": verbose}
+    else:
+        return {}
 
 
 def chiSqrTerm(w, yTilde, YTilde):
@@ -24,7 +39,7 @@ def chiSqrTerm(w, yTilde, YTilde):
     #print ("Shape YTilde", str(type(YTilde)))
     #print ("Shape w     ", w.shape)
     #print ("Shape w     ", str(type(w)))
-    if (isinstance(yTilde, np.matrixlib.defmatrix.matrix)):
+    if (isinstance(yTilde, np.matrix)):
         v = (yTilde * w).T - YTilde
         result = .5 * (v * v.T)[0, 0]
     else:
@@ -54,7 +69,7 @@ def getAve(w, y):
     array like
     """
     #result = []
-    if (isinstance(y, np.matrixlib.defmatrix.matrix)):
+    if (isinstance(y, np.matrix)):
         result = np.asarray((y * w).T)[0]
     else:
         result = np.dot(y, w)[:,0]

@@ -86,12 +86,13 @@ build_wheels_manylinux2014_x86_64:
     variables:
         #CPYTHONS: "cp36-cp36m cp37-cp37m cp38-cp38 cp39-cp39 cp310-cp310"
         #CPYTHONS: "cp36-cp36m cp37-cp37m cp38-cp38 cp39-cp39"
-        CPYTHONS: "cp36-cp36m cp37-cp37m cp38-cp38 cp39-cp39 cp310-cp310 cp311-cp311 cp312-cp312"
+        #CPYTHONS: "cp36-cp36m cp37-cp37m cp38-cp38 cp39-cp39 cp310-cp310 cp311-cp311 cp312-cp312"
+        CPYTHONS: "cp39-cp39 cp310-cp310 cp311-cp311 cp312-cp312 cp313-cp313 cp314-cp314"
         PLAT: "manylinux2014_x86_64"
         CFLAGS: "-O3 -march=nehalem -mtune=haswell -Wno-unknown-pragmas -ftree-vectorize -fPIC -fstack-protector-strong -fno-plt -ffunction-sections -pipe"
         BIOEN_CFLAGS: "$CFLAGS"
         BIOEN_OPENMP: "1"
-        BIOEN_RPATH: "0"
+        BIOEN_RPATH: "0"  # now parsed as integer, i.e. really disables the rpath
         #BIOEN_USE_DEFAULT_GSL: "True"
         #BIOEN_USE_DEFAULT_LBFGS: "True"
         # (gitlab runner cache) avoid downloading required packages again and again

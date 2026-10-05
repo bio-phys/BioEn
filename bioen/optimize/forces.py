@@ -405,7 +405,7 @@ def find_optimum(forcesInit, w0, y, yTilde, YTilde, theta, cfg):
                                      epsilon=cfg["params"]["epsilon"],
                                      pgtol=cfg["params"]["pgtol"],
                                      maxiter=cfg["params"]["max_iterations"],
-                                     disp=cfg["verbose"])
+                                     **common.fmin_l_bfgs_b_disp_kwargs(cfg["verbose"]))
 
         elif cfg["algorithm"].lower() == 'bfgs' or cfg["algorithm"].lower() == "fmin_bfgs":
             common.print_highlighted('algorithm BFGS', cfg["verbose"])
@@ -481,7 +481,7 @@ def find_optimum(forcesInit, w0, y, yTilde, YTilde, theta, cfg):
                                      epsilon=cfg["params"]["epsilon"],
                                      pgtol=cfg["params"]["pgtol"],
                                      maxiter=cfg["params"]["max_iterations"],
-                                     disp=cfg["verbose"])
+                                     **common.fmin_l_bfgs_b_disp_kwargs(cfg["verbose"]))
 
         elif cfg["algorithm"].lower() == 'bfgs' or cfg["algorithm"].lower() == "fmin_bfgs":
             common.print_highlighted('algorithm BFGS', cfg["verbose"])

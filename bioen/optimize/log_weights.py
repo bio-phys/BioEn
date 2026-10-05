@@ -34,7 +34,7 @@ def bioen_log_prior(w, s, g, G, theta):
     """
     w0, s0 = getWeights(G)
 
-    if (isinstance(G, np.matrixlib.defmatrix.matrix)):
+    if (isinstance(G, np.matrix)):
         #result = (theta * ((g.T * w) - (G.T * w) - np.log(s) + np.log(s0)))[0, 0]
         var1= g.T * w
         var2= G.T * w
@@ -140,7 +140,7 @@ def getWOpt(G, gPrimeOpt):
     wopt: array like, N elems.
     """
 
-    if (isinstance(G, np.matrixlib.defmatrix.matrix)):
+    if (isinstance(G, np.matrix)):
         gopt = G.copy()
         gopt[:] = 0.
         gopt[:, 0] = gPrimeOpt[:, np.newaxis]
@@ -304,7 +304,7 @@ def bioen_log_posterior_base(gPrime, g, G, yTilde, YTilde, theta):
     L: BioEn loglikelihood
     """
 
-    if (isinstance(g, np.matrixlib.defmatrix.matrix)):
+    if (isinstance(g, np.matrix)):
         g[:, 0] = gPrime[:, np.newaxis]
         w, s = getWeights(g)
         val1 = bioen_log_prior(w, s, g, G, theta)
@@ -348,7 +348,7 @@ def grad_bioen_log_posterior_base(gPrime, g, G, yTilde, YTilde, theta):
     """
 
     value = 0.
-    if (isinstance(yTilde, np.matrixlib.defmatrix.matrix)):
+    if (isinstance(yTilde, np.matrix)):
         g[:, 0] = gPrime[:, np.newaxis]
         w, s = getWeights(g)
 
@@ -363,7 +363,7 @@ def grad_bioen_log_posterior_base(gPrime, g, G, yTilde, YTilde, theta):
             var4 = var1 * var2
             var5 = var4 * var3
             var5 = var5[0,0]
-            tmp[mu] = var5
+            tmp[mu] = var5.item()
 
         tmp = np.array(tmp)
 
@@ -383,7 +383,7 @@ def grad_bioen_log_posterior_base(gPrime, g, G, yTilde, YTilde, theta):
             var3 = (inter - yTildeAve)
             var4 = np.dot(var1, var2)
             var5 = np.dot(var4, var3)
-            tmp[mu] = var5
+            tmp[mu] = var5.item()
 
         op1 =  g - np.dot(g.T,w)
         op2 =  G + np.dot(G.T,w)
@@ -481,7 +481,7 @@ def find_optimum(GInit, G, y, yTilde, YTilde, theta, cfg):
                                      epsilon=cfg["params"]["epsilon"],
                                      pgtol=cfg["params"]["pgtol"],
                                      maxiter=cfg["params"]["max_iterations"],
-                                     disp=cfg["verbose"])
+                                     **common.fmin_l_bfgs_b_disp_kwargs(cfg["verbose"]))
 
         elif cfg["algorithm"].lower() == 'bfgs' or cfg["algorithm"].lower() == "fmin_bfgs":
 
@@ -551,7 +551,7 @@ def find_optimum(GInit, G, y, yTilde, YTilde, theta, cfg):
                                      epsilon=cfg["params"]["epsilon"],
                                      pgtol=cfg["params"]["pgtol"],
                                      maxiter=cfg["params"]["max_iterations"],
-                                     disp=cfg["verbose"])
+                                     **common.fmin_l_bfgs_b_disp_kwargs(cfg["verbose"]))
 
         elif cfg["algorithm"].lower() == 'bfgs' or cfg["algorithm"].lower() == "fmin_bfgs":
 

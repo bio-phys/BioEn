@@ -1,8 +1,10 @@
-numpy
+# build and test requirements for the manylinux wheels;
+# building against numpy>=2 yields wheels compatible with numpy 1.x and 2.x
+numpy>=2.0
 scipy
-cython
+cython>=3.0
 pandas
 h5py
 pytest
 pyyaml
-MDAnalysis
+matplotlib
