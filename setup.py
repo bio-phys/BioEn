@@ -241,7 +241,9 @@ ext.append(
     Extension("bioen.optimize.ext.c_bioen",
               SRC,
               include_dirs=INCLUDE_DIRS,
-              define_macros=[("NPY_NO_DEPRECATED_API", "NPY_1_7_API_VERSION")],
+              # NPY_TARGET_VERSION: wheels built against NumPy 2 stay importable with NumPy >= 1.21
+              define_macros=[("NPY_NO_DEPRECATED_API", "NPY_1_7_API_VERSION"),
+                             ("NPY_TARGET_VERSION", "NPY_1_21_API_VERSION")],
               extra_compile_args=CFLAGS,
               extra_link_args=LDFLAGS
               )
