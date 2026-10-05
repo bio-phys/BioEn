@@ -1,7 +1,7 @@
 test_gcc13_py3_linux:
     image: gitlab-registry.mpcdf.mpg.de/mpcdf/ci-module-image/gcc_13:2024
     tags:
-        - docker
+        - mpcdf-shared
     variables:
         BIOEN_OPENMP: 1
         BIOEN_FAST_CFLAGS: 1
@@ -37,7 +37,7 @@ test_gcc13_py3_linux:
 test_clang_py3_linux:
     image: gitlab-registry.mpcdf.mpg.de/mpcdf/ci-module-image/gcc_13:2024
     tags:
-        - docker
+        - mpcdf-shared
     variables:
         BIOEN_OPENMP: 0
         BIOEN_FAST_CFLAGS: 0
@@ -77,7 +77,7 @@ test_clang_py3_linux:
 build_wheels_manylinux_2_28_x86_64:
     image: quay.io/pypa/manylinux_2_28_x86_64
     tags:
-        - docker
+        - mpcdf-shared
     #rules:
     #    - if: '$CI_COMMIT_BRANCH == "extended_tests"'
     # (gitlab runner cache) avoid downloading required packages again and again
