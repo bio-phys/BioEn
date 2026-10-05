@@ -77,7 +77,7 @@ def get_sim_tmp(self):
     """
     if len(self.models_list) != self.nmodels:
         msg = "ERROR: Number of models (--number_of_models {}) ".format(self.nmodels) +\
-              "and number of IDs available in file '\{}\' ".format(len(self.models_list)) +\
+              "and number of IDs available in file '{}' ".format(len(self.models_list)) +\
               "are not the same."
         raise RuntimeError(msg)
 
